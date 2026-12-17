@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Erick Perdana — Junior Full-Stack Web Developer</title>
+  <meta
+    name="description"
+    content="CV & Portfolio Erick Perdana — Mahasiswa Teknologi Informasi dan Junior Full-Stack Web Developer yang siap berkontribusi melalui program magang."
+  />
+
+  <!-- Font modern dengan fallback sistem yang rapi jika offline -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* =========================
+       1. VARIABEL & RESET DASAR
+       ========================= */
+    :root {
+      --primary: #2563eb;       /* Biru utama */
+      --primary-dark: #1d4ed8;  /* Biru hover */
+      --primary-soft: #eff6ff;  /* Biru sangat muda untuk highlight/tag */
+      --primary-border: #bfdbfe;
+      --bg: #ffffff;
+      --bg-subtle: #f8fafc;
+      --surface: #ffffff;
+      --navbar-bg: rgba(255, 255, 255, 0.9);
+      --photo-border: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --radius: 14px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 25px -5px rgba(37, 99, 235, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.05);
+      --max-width: 1080px;
+    }
+
+    [data-theme="dark"] {
+      --primary: #3b82f6;
+      --primary-dark: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.14);
+      --primary-border: rgba(96, 165, 250, 0.35);
+      --bg: #0b1120;
+      --bg-subtle: #0f172a;
+      --surface: #1e293b;
+      --navbar-bg: rgba(11, 17, 32, 0.9);
+      --photo-border: #1e293b;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #1e293b;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.45), 0 4px 10px -4px rgba(0, 0, 0, 0.3);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section {
+      padding: 76px 0;
+    }
+
+    .section-header {
+      margin-bottom: 36px;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+    }
+
+    .section-subtitle {
+      margin-top: 8px;
+      color: var(--text-muted);
+      max-width: 620px;
+    }
+
+    /* =========================
+       2. NAVBAR
+       ========================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--navbar-bg);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.125rem;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+    }
+
+    .brand span {
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.95rem;
+      line-height: 1;
+      cursor: pointer;
+      color: var(--text-main);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--primary);
+      background-color: var(--primary-soft);
+    }
+
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      cursor: pointer;
+      color: var(--text-main);
+    }
+
+    /* =========================
+       3. TOMBOL UMUM
+       ========================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.22);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-dark);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28);
+    }
+
+    .btn-outline {
+      background-color: var(--surface);
+      color: var(--text-main);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background-color: var(--primary-soft);
+    }
+
+    /* =========================
+       4. HERO SECTION (SPLIT + FOTO)
+       ========================= */
+    .hero {
+      padding: 72px 0 84px;
+      background: linear-gradient(180deg, var(--primary-soft) 0%, var(--bg) 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .availability-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background-color: var(--surface);
+      border: 1px solid var(--primary-border);
+      color: var(--primary-dark);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .availability-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #16a34a;
+    }
+
+    .hero-name {
+      font-size: clamp(2.1rem, 4.2vw, 3.1rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      color: var(--text-main);
+    }
+
+    .hero-role {
+      margin-top: 8px;
+      font-size: clamp(1.125rem, 2vw, 1.375rem);
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .hero-tagline {
+      margin-top: 16px;
+      font-size: 1.035rem;
+      color: var(--text-muted);
+      max-width: 560px;
+    }
+
+    .hero-actions {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-photo-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-photo-frame {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 4 / 4.4;
+      border-radius: 22px;
+      background: linear-gradient(145deg, var(--primary-soft) 0%, var(--surface) 100%);
+      border: 2px solid var(--photo-border);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* =========================
+       5. ABOUT SECTION
+       ========================= */
+    .about {
+      background-color: var(--bg);
+    }
+
+    .about-card {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .about-card p {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+    }
+
+    .about-highlights {
+      margin-top: 8px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .highlight-item strong {
+      display: block;
+      font-size: 1rem;
+      color: var(--text-main);
+    }
+
+    .highlight-item span {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    /* =========================
+       6. SKILLS SECTION
+       ========================= */
+    .skills {
+      background-color: var(--bg-subtle);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .skill-category {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .skill-category-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .skill-category-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      background-color: var(--primary);
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      background-color: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1px solid var(--primary-border);
+    }
+
+    /* =========================
+       7. PROJECTS SECTION (GRID 3 KARTU)
+       ========================= */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .project-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary-border);
+    }
+
+    .project-index {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+
+    .project-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    .project-desc {
+      font-size: 0.9375rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .project-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+
+    .tech-pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background-color: var(--bg-subtle);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: auto;
+    }
+
+    .project-link:hover {
+      color: var(--primary-dark);
+      text-decoration: underline;
+    }
+
+    /* =========================
+       8. CONTACT SECTION
+       ========================= */
+    .contact {
+      background-color: var(--bg-subtle);
+      border-top: 1px solid var(--border);
+    }
+
+    .contact-box {
+      background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 44px 36px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 32px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .contact-box h2 {
+      font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .contact-box p {
+      color: #dbeafe;
+      max-width: 520px;
+    }
+
+    .contact-actions {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .contact-form {
+      background-color: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: left;
+    }
+
+    .contact-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .contact-field label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #eff6ff;
+    }
+
+    .contact-field input,
+    .contact-field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background-color: rgba(255, 255, 255, 0.95);
+      color: #0f172a;
+      font-family: inherit;
+      font-size: 0.9375rem;
+    }
+
+    .contact-field input:focus,
+    .contact-field textarea:focus {
+      outline: 2px solid #93c5fd;
+      border-color: #ffffff;
+    }
+
+    .contact-field textarea {
+      resize: vertical;
+      min-height: 84px;
+    }
+
+    .form-feedback {
+      font-size: 0.85rem;
+      font-weight: 600;
+      min-height: 1.2em;
+      color: #fef08a;
+    }
+
+    .form-feedback.success {
+      color: #bbf7d0;
+    }
+
+    .btn-whatsapp {
+      background-color: #ffffff;
+      color: #15803d;
+      font-weight: 700;
+    }
+
+    .btn-whatsapp:hover {
+      background-color: #f0fdf4;
+    }
+
+    .btn-linkedin {
+      background-color: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-linkedin:hover {
+      background-color: rgba(255, 255, 255, 0.24);
+    }
+
+    /* =========================
+       9. FOOTER
+       ========================= */
+    footer {
+      padding: 28px 0;
+      text-align: center;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      background-color: var(--bg);
+      border-top: 1px solid var(--border);
+    }
+
+    /* =========================
+       10. RESPONSIF (1 KOLOM DI HP)
+       ========================= */
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-tagline {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .hero-photo-wrap {
+        order: -1;
+      }
+
+      .hero-photo-frame {
+        max-width: 240px;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-box {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 32px 22px;
+      }
+
+      .contact-box p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .contact-actions {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 680px) {
+      section {
+        padding: 56px 0;
+      }
+
+      .nav-toggle {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        background-color: var(--surface);
+        flex-direction: column;
+        gap: 16px;
+        padding: 20px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .skills-grid,
+      .about-highlights {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#hero" class="brand">Erick<span>.</span></a>
+
+      <div class="nav-right">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <button
+          class="theme-toggle"
+          id="themeToggle"
+          type="button"
+          aria-label="Aktifkan mode gelap"
+          aria-pressed="false"
+        >
+          🌙
+        </button>
+
+        <button
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="Buka menu navigasi"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO SECTION (SPLIT + FOTO) -->
+    <section class="hero" id="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="availability-badge">
+            <span class="availability-dot"></span>
+            Terbuka untuk Internship / Magang
+          </div>
+          <h1 class="hero-name">Erick Perdana</h1>
+          <p class="hero-role">Junior Full-Stack Web Developer</p>
+          <p class="hero-tagline">
+            Mahasiswa Teknologi Informasi yang berfokus pada pengembangan aplikasi web,
+            membangun solusi digital yang fungsional, responsif, dan berorientasi pada
+            kebutuhan pengguna.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">Lihat Project</a>
+            <a href="#contact" class="btn btn-outline">Hubungi Saya</a>
+          </div>
+        </div>
+
+        <div class="hero-photo-wrap">
+          <div class="hero-photo-frame">
+            <!-- TODO: Ganti atribut src di bawah dengan foto profil asli kamu (misalnya "foto-erick.jpg") -->
+            <img
+              src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 352'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23dbeafe'/%3E%3Cstop offset='100%25' stop-color='%23bfdbfe'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='320' height='352' fill='url(%23g)'/%3E%3Ccircle cx='160' cy='125' r='54' fill='%232563eb' opacity='0.88'/%3E%3Cpath d='M65 320c0-58 42-95 95-95s95 37 95 95' fill='%231d4ed8' opacity='0.88'/%3E%3Ctext x='160' y='137' text-anchor='middle' font-family='Arial, sans-serif' font-size='34' font-weight='700' fill='%23ffffff'%3EEP%3C/text%3E%3C/svg%3E"
+              alt="Foto Profil Erick Perdana"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT SECTION -->
+    <section class="about" id="about">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Tentang Saya</span>
+          <h2 class="section-title">Profil Singkat</h2>
+        </div>
+
+        <div class="about-card">
+          <p>
+            Halo! Saya <strong>Erick Perdana</strong>, mahasiswa Teknologi Informasi yang memiliki ketertarikan
+            besar di dunia pengembangan aplikasi web. Saya terbiasa membangun antarmuka yang bersih
+            dan responsif menggunakan HTML, CSS, dan JavaScript, sekaligus menghubungkannya dengan
+            logika server serta basis data menggunakan PHP dan MySQL.
+          </p>
+          <p>
+            Saat ini saya sedang mencari kesempatan <strong>internship / magang sebagai Junior Web Developer</strong>
+            untuk mengaplikasikan ilmu yang saya pelajari di bangku kuliah ke dalam proyek nyata,
+            belajar dari tim engineering profesional, dan memberikan kontribusi terbaik bagi perusahaan.
+          </p>
+
+          <div class="about-highlights">
+            <div class="highlight-item">
+              <strong>Fokus Utama</strong>
+              <span>Full-Stack Web Development</span>
+            </div>
+            <div class="highlight-item">
+              <strong>Status</strong>
+              <span>Mahasiswa Teknologi Informasi</span>
+            </div>
+            <div class="highlight-item">
+              <strong>Kesiapan</strong>
+              <span>Siap Magang & Kolaborasi Tim</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SKILLS SECTION -->
+    <section class="skills" id="skills">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Keahlian Teknis</span>
+          <h2 class="section-title">Skills & Tools</h2>
+          <p class="section-subtitle">
+            Teknologi dan perangkat yang saya gunakan dalam membangun serta mengelola proyek web.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-category">
+            <h3 class="skill-category-title">
+              <span class="skill-category-dot"></span>
+              Front-end
+            </h3>
+            <div class="skill-tags">
+              <span class="skill-tag">HTML</span>
+              <span class="skill-tag">CSS</span>
+              <span class="skill-tag">JavaScript</span>
+            </div>
+          </div>
+
+          <div class="skill-category">
+            <h3 class="skill-category-title">
+              <span class="skill-category-dot"></span>
+              Back-end
+            </h3>
+            <div class="skill-tags">
+              <span class="skill-tag">PHP</span>
+            </div>
+          </div>
+
+          <div class="skill-category">
+            <h3 class="skill-category-title">
+              <span class="skill-category-dot"></span>
+              Database
+            </h3>
+            <div class="skill-tags">
+              <span class="skill-tag">MySQL (dasar)</span>
+            </div>
+          </div>
+
+          <div class="skill-category">
+            <h3 class="skill-category-title">
+              <span class="skill-category-dot"></span>
+              Tools
+            </h3>
+            <div class="skill-tags">
+              <span class="skill-tag">Git</span>
+              <span class="skill-tag">GitHub</span>
+              <span class="skill-tag">Visual Studio Code</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PROJECTS SECTION -->
+    <section class="projects" id="projects">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Portofolio</span>
+          <h2 class="section-title">Project Pilihan</h2>
+          <p class="section-subtitle">
+            Beberapa proyek latihan dan aplikasi web yang telah saya kerjakan.
+          </p>
+        </div>
+
+        <!-- Kartu project dirender otomatis oleh JavaScript -->
+        <div class="projects-grid" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <!-- 5. CONTACT SECTION -->
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <div>
+            <h2>Tertarik Berdiskusi atau Mengajak Magang?</h2>
+            <p>
+              Saya sangat terbuka untuk sesi interview, diskusi proyek, maupun peluang magang
+              di posisi Junior Web Developer. Silakan kirim pesan lewat form di samping atau hubungi
+              langsung via WhatsApp dan LinkedIn.
+            </p>
+
+            <div class="contact-actions">
+              <!-- TODO: Ganti 6281234567890 dengan nomor WhatsApp aktif kamu -->
+              <a
+                href="https://wa.me/6281234567890?text=Halo%20Erick%2C%20saya%20tertarik%20dengan%20profil%20CV%20kamu%20untuk%20posisi%20Junior%20Web%20Developer."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-whatsapp"
+              >
+                Chat WhatsApp
+              </a>
+              <a
+                href="https://www.linkedin.com/in/erickperdana/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-linkedin"
+              >
+                LinkedIn Profile
+              </a>
+            </div>
+          </div>
+
+          <form class="contact-form" id="waForm" novalidate>
+            <div class="contact-field">
+              <label for="waName">Nama</label>
+              <input
+                type="text"
+                id="waName"
+                name="name"
+                placeholder="Nama Anda / Perusahaan"
+                required
+              />
+            </div>
+
+            <div class="contact-field">
+              <label for="waMessage">Pesan</label>
+              <textarea
+                id="waMessage"
+                name="message"
+                placeholder="Tulis pesan untuk Erick..."
+                required
+              ></textarea>
+            </div>
+
+            <div class="form-feedback" id="waFeedback" role="status" aria-live="polite"></div>
+
+            <button type="submit" class="btn btn-whatsapp">Kirim ke WhatsApp</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; <span id="currentYear"></span> Erick Perdana. Dibuat dengan HTML, CSS &amp; JavaScript.
+    </div>
+  </footer>
+
+  <script>
+    // ==========================================
+    // 1. DATA PROJECT (EDIT SESUAI PROYEK KAMU)
+    // ==========================================
+    // Pastikan nama repository di GitHub sesuai: sudut-teras dan cv-landing-page
+    const projects = [
+      {
+        title: "Website Kedai Kopi Sudut Teras",
+        description:
+          "Website profil kedai kopi responsif dengan bagian Hero, grid daftar menu favorit beserta harga (Espresso, Latte, Americano, Cappuccino, Mocha, Robusta), profil Tentang Kami, dan informasi kontak. Dibangun menggunakan semantic HTML, Flexbox, CSS Grid, dan media query untuk tampilan desktop, tablet, dan mobile.",
+        techStack: ["HTML", "CSS", "Flexbox", "CSS Grid"],
+        link: "https://github.com/erickperdana982-sketch/sudut-teras"
+      },
+      {
+        title: "Landing Page CV Online Responsif",
+        description:
+          "Website CV pribadi single-page untuk dibagikan ke recruiter, dilengkapi layout Hero split, kategori keahlian, kartu proyek yang dirender dinamis lewat JavaScript, fitur dark mode dengan localStorage, serta tombol kontak langsung ke WhatsApp dan LinkedIn.",
+        techStack: ["HTML", "CSS", "JavaScript"],
+        link: "https://github.com/erickperdana982-sketch/cv-landing-page"
+      }
+    ];
+
+    // ==========================================
+    // 2. SATU FUNGSI PEMBUAT KARTU PROJECT
+    // ==========================================
+    function createProjectCard(project, index) {
+      const card = document.createElement("article");
+      card.className = "project-card";
+
+      const techBadges = project.techStack
+        .map((tech) => `<span class="tech-pill">${tech}</span>`)
+        .join("");
+
+      card.innerHTML = `
+        <div>
+          <div class="project-index">Project 0${index + 1}</div>
+          <h3 class="project-title">${project.title}</h3>
+          <p class="project-desc">${project.description}</p>
+        </div>
+        <div>
+          <div class="project-tech">${techBadges}</div>
+          <a
+            href="${project.link}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="project-link"
+          >
+            Lihat Detail Project &rarr;
+          </a>
+        </div>
+      `;
+
+      return card;
+    }
+
+    // Render seluruh project ke dalam grid
+    const projectsGrid = document.getElementById("projectsGrid");
+    projects.forEach((project, index) => {
+      projectsGrid.appendChild(createProjectCard(project, index));
+    });
+
+    // ==========================================
+    // 3. DARK MODE TOGGLE (DENGAN LOCALSTORAGE)
+    // ==========================================
+    const themeToggle = document.getElementById("themeToggle");
+    const rootElement = document.documentElement;
+
+    function applyTheme(theme) {
+      const isDark = theme === "dark";
+      if (isDark) {
+        rootElement.setAttribute("data-theme", "dark");
+      } else {
+        rootElement.removeAttribute("data-theme");
+      }
+      themeToggle.textContent = isDark ? "☀️" : "🌙";
+      themeToggle.setAttribute("aria-pressed", String(isDark));
+      themeToggle.setAttribute(
+        "aria-label",
+        isDark ? "Aktifkan mode terang" : "Aktifkan mode gelap"
+      );
+    }
+
+    const savedTheme = localStorage.getItem("theme");
+    applyTheme(savedTheme === "dark" ? "dark" : "light");
+
+    themeToggle.addEventListener("click", () => {
+      const isCurrentlyDark = rootElement.getAttribute("data-theme") === "dark";
+      const nextTheme = isCurrentlyDark ? "light" : "dark";
+      applyTheme(nextTheme);
+      localStorage.setItem("theme", nextTheme);
+    });
+
+    // ==========================================
+    // 4. FORM -> WHATSAPP
+    // ==========================================
+    // TODO: Samakan nomor WhatsApp di bawah dengan nomor aktif kamu (format 628xxxx tanpa + atau 0 di depan)
+    const WHATSAPP_NUMBER = "6281234567890";
+    const waForm = document.getElementById("waForm");
+    const waNameInput = document.getElementById("waName");
+    const waMessageInput = document.getElementById("waMessage");
+    const waFeedback = document.getElementById("waFeedback");
+
+    waForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const name = waNameInput.value.trim();
+      const message = waMessageInput.value.trim();
+
+      if (!name || !message) {
+        waFeedback.classList.remove("success");
+        waFeedback.textContent = "Mohon isi nama dan pesan terlebih dahulu.";
+        if (!name) {
+          waNameInput.focus();
+        } else {
+          waMessageInput.focus();
+        }
+        return;
+      }
+
+      const fullText = `Halo, saya ${name}. ${message}`;
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(fullText)}`;
+
+      waFeedback.classList.add("success");
+      waFeedback.textContent = "Membuka WhatsApp di tab baru...";
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+      waForm.reset();
+    });
+
+    // ==========================================
+    // 5. INTERAKSI NAVBAR MOBILE & TAHUN FOOTER
+    // ==========================================
+    const navToggle = document.getElementById("navToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    navToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      navToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        navToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    document.getElementById("currentYear").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
